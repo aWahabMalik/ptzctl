@@ -1,0 +1,18 @@
+# Example camera configuration for ptzctl.
+#
+# Copy this file to cameras.yaml (or point CAMERAS_CONFIG_PATH at your own
+# copy) and fill in the real credentials/hosts for your network.
+cameras:
+  - id: lobby
+    name: Lobby PTZ Camera
+    host: 192.168.1.50
+    port: 80
+    username: onvif_user
+    password: change_me
+
+  - id: stage
+    name: Stage PTZ Camera
+    host: 192.168.1.51
+    port: 80
+    username: onvif_user
+    password: change_me

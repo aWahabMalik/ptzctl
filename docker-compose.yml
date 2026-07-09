@@ -1,0 +1,14 @@
+services:
+  ptzctl:
+    build: .
+    image: ptzctl:latest
+    ports:
+      - "8000:8000"
+    environment:
+      CAMERAS_CONFIG_PATH: /app/cameras.yaml
+      ONVIF_TIMEOUT_SECONDS: "5"
+    volumes:
+      - ./cameras.yaml:/app/cameras.yaml:ro
+    restart: unless-stopped
+    # Cameras live on the local network; if the host uses macvlan/bridge
+    # isolation you may need `network_mode: host` instead of published ports.
