@@ -121,6 +121,12 @@ curl -X POST http://localhost:8000/cameras/lobby/move \
   -d '{"pan": 0.5, "tilt": 0.0, "zoom": 0.0}'
 ```
 
+Some budget PT/PTZ cameras (e.g. Hikvision ODS-2DE2C400MWG-E) can only drive
+one axis at a time at the hardware level: a request with both `pan` and
+`tilt` non-zero is accepted by the camera without error but only one (or
+neither) axis actually moves. If diagonal movement silently does nothing on
+your camera, send pan and tilt as separate sequential requests instead.
+
 ### `POST /cameras/{id}/stop`
 
 Stop all movement.
