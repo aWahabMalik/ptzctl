@@ -8,10 +8,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from .api.cameras import router as cameras_router
-from .camera_manager import CameraManager, ConnectFn, default_connect
-from .config import get_settings, load_cameras
-from .exceptions import CameraNotFoundError, CameraOfflineError
+from ptzctl.api.cameras import router as cameras_router
+from ptzctl.camera_manager import CameraManager, ConnectFn, default_connect
+from ptzctl.config import get_settings, load_cameras
+from ptzctl.exceptions import CameraNotFoundError, CameraOfflineError
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("ptzctl")

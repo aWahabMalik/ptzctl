@@ -165,8 +165,15 @@ class CameraManager:
                 {
                     "ProfileToken": c.profile_token,
                     "Velocity": {
-                        "PanTilt": {"x": pan, "y": tilt},
-                        "Zoom": {"x": zoom},
+                        "PanTilt": {
+                            "x": pan,
+                            "y": tilt,
+                            "space": "http://www.onvif.org/ver10/tptz/PanTiltSpaces/VelocityGenericSpace",
+                        },
+                        "Zoom": {
+                            "x": zoom,
+                            "space": "http://www.onvif.org/ver10/tptz/ZoomSpaces/VelocityGenericSpace",
+                        },
                     },
                 }
             ),
